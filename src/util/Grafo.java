@@ -21,13 +21,14 @@ public class Grafo {
     public Grafo(ArrayList<Point> vertices) {
         numeroVertices = vertices.size();
         col = numeroVertices - 1;
-
-        for (int i = 1, j; i < numeroVertices; i++) {
+        distancias = new double[34];
+        int k = 0;
+        for (int i = 0, j; i < col; i++) {
             j = i + 1;
             for (; j < numeroVertices; j++) {
-                distancias[(i-1) * col + (j - 2)] = distanciaEuclidiana(vertices.get(i), vertices.get(j));
+                distancias[(i) * (col) + (j - 1) ] = distanciaEuclidiana(vertices.get(i), vertices.get(j));
             }
-
+            k++;
         }
     }
 
@@ -39,7 +40,11 @@ public class Grafo {
         if (i == j) {
             return 0;
         }
-
+        if (i > j) {
+            int aux = i;
+            i = j;
+            j = aux;
+        }
         return distancias[(i) * col + (j - 1)];
     }
 
