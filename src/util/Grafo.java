@@ -21,14 +21,17 @@ public class Grafo {
     public Grafo(ArrayList<Point> vertices) {
         numeroVertices = vertices.size();
         col = numeroVertices - 1;
-        distancias = new double[34];
-        int k = 0;
-        for (int i = 0, j; i < col; i++) {
+        distancias = new double[numeroVertices * (numeroVertices - 1) / 2];
+
+        for (int i = 0, k, j; i < numeroVertices; i++) {
+//            k = col - 1 + (-(i - 1) / 2);
             j = i + 1;
+//            System.out.println("Linha " + i);
             for (; j < numeroVertices; j++) {
-                distancias[(i) * (col) + (j - 1) ] = distanciaEuclidiana(vertices.get(i), vertices.get(j));
+//                System.out.println((i * col) + j - ((i * i - i) / 2) - i - 1);
+//                System.out.println(i * k + j - 1);
+                distancias[(i * col) + j - ((i * i - i) / 2) - i - 1] = distanciaEuclidiana(vertices.get(i), vertices.get(j));
             }
-            k++;
         }
     }
 
@@ -45,7 +48,7 @@ public class Grafo {
             i = j;
             j = aux;
         }
-        return distancias[(i) * col + (j - 1)];
+        return distancias[(i * col) + j - ((i * i - i) / 2) - i - 1];
     }
 
     private double distanciaEuclidiana(Point p, Point q) {
