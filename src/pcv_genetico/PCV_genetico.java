@@ -9,10 +9,10 @@ import java.awt.Point;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Scanner;
 import util.Grafo;
-import util.Grafo_vetor;
 import util.Grafo_matriz;
 
 /**
@@ -22,8 +22,8 @@ import util.Grafo_matriz;
 public class PCV_genetico {
 
     static double taxaMutacao = 0.015;
-    static int tamanhoPopulacao = 15;
-    static int geracoes = 3000;
+    static int tamanhoPopulacao = 50;
+    static int geracoes = 5000;
 
     public static ArrayList<Integer[]> gerarPopulacao(int numeroCidades, int tamanhoPopulacao) {
         ArrayList<Integer[]> pop = new ArrayList<Integer[]>(tamanhoPopulacao);
@@ -83,7 +83,7 @@ public class PCV_genetico {
         }
 
 //        System.out.println("------------------------------------------------");
-//        System.out.println("I: "+posInicial+" F: "+posFinal);
+//        System.out.println("I: " + posInicial + " F: " + posFinal);
 //        System.out.println(Arrays.toString(caminho1));
 //        System.out.println(Arrays.toString(caminho2));
 //        System.out.println(Arrays.toString(novoCaminho));
@@ -107,7 +107,10 @@ public class PCV_genetico {
     public static void mutarCaminho(Integer[] caminho) {
         for (int i = 1; i < caminho.length; i++) {
             if (Math.random() < taxaMutacao) {
-                int pos2 = (int) ((int) caminho.length * Math.random());
+                int pos2;
+                do {
+                    pos2 = (int) ((int) caminho.length * Math.random());
+                } while (pos2 == 0);
                 int aux;
                 aux = caminho[i];
                 caminho[i] = caminho[pos2];
@@ -177,30 +180,22 @@ public class PCV_genetico {
 
             Grafo g = new Grafo_matriz(pontos);
             ArrayList<Integer[]> populacao = gerarPopulacao(g.qtdVertices(), tamanhoPopulacao);
-            double[] custosEncontrados = new double[populacao.size()];
-            int count=0;
-            for (Integer[] i : populacao){
-                custosEncontrados[count++]= g.calcCusto(i);
-            }
 
             ArrayList<Integer[]> novaPopulacao = new ArrayList<Integer[]>(tamanhoPopulacao);
             Integer[] menorRotaInicial = encontrarMenorCaminho(populacao, g);
-            imprimeCaminho(menorRotaInicial, g, "Menor caminho inicial");
-
+            imprimeCaminho(menorRotaInicial, g, "Menor caminho inicial da primeira população aleatória");
+            System.out.println("");
             while (--geracoes > 0) {
 
                 Integer[] melhorCaminho = encontrarMenorCaminho((ArrayList<Integer[]>) populacao, g);
                 novaPopulacao.add(0, melhorCaminho);
-                
+
                 for (int i = 1; i < populacao.size(); i++) {
                     Integer[] pai1 = escolherCaminho(populacao, g);
                     Integer[] pai2 = escolherCaminho(populacao, g);
                     Integer[] filho = cruzarCaminhos(pai1, pai2);
                     mutarCaminho(filho);
                     novaPopulacao.add(i, filho);
-                }
-                for (int i = 0; i < novaPopulacao.size(); i++) {
-                    custosEncontrados[i] = g.calcCusto(novaPopulacao.get(i));
                 }
                 populacao.clear();
                 populacao.addAll(novaPopulacao);
@@ -219,8 +214,7 @@ public class PCV_genetico {
         System.out.println(texto);
         double custoEncontrado = g.calcCusto(caminho);
         System.out.println(custoEncontrado);
-        System.out.println("Rota:");
-        System.out.println(caminho);
+//        System.out.println("Rota:");
         for (int i = 0; i < caminho.length - 1; i++) {
             System.out.print(caminho[i] + " - ");
         }
