@@ -10,7 +10,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
-import util.Grafo;
+import util.Grafo_vetor;
 import util.Permutation;
 
 /**
@@ -37,7 +37,7 @@ public class PCV_tentativaErro {
             Point p = new Point();
             while (leitor.hasNextLine()) {
                 String linha = leitor.nextLine();
-                if (linha.startsWith("#")){
+                if (linha.startsWith("#")) {
                     continue;
                 }
                 String[] valores = linha.split(" ");
@@ -48,24 +48,24 @@ public class PCV_tentativaErro {
                 p = new Point();
             }
 
-            Grafo g = new Grafo(pontos);
+            Grafo_vetor g = new Grafo_vetor(pontos);
 
-            int[] rota = new int[g.qtdVertices()];
+            Integer[] rota = new Integer[g.qtdVertices()];
 
             for (int i = 0; i < rota.length; i++) {
                 rota[i] = i;
 
             }
             Permutation perm = new Permutation(rota);
-            int[] menorRota = new int[0];
+            Integer[] menorRota = new Integer[0];
             double menorCusto = Integer.MAX_VALUE;
             double custoEncontrado = Integer.MAX_VALUE;
             while (rota[0] == 0) {
                 rota = perm.getNext();
-                custoEncontrado = calcCusto(rota, g);
+                custoEncontrado = g.calcCusto(rota);
                 if (custoEncontrado < menorCusto) {
                     menorCusto = custoEncontrado;
-                    menorRota = Arrays.copyOf(rota, rota.length);
+                    menorRota = rota;
                 }
 
 //                System.out.println(Arrays.toString(rota));
@@ -80,16 +80,6 @@ public class PCV_tentativaErro {
         } else {
             System.exit(-1);
         }
-    }
-
-    public static double calcCusto(int[] v, Grafo g) {
-        double custo = 0;
-
-        for (int i = 0; i < v.length - 1; i++) {
-            custo += g.distancia(i, i + 1);
-        }
-        custo += g.distancia(v.length - 1, 0);
-        return custo;
     }
 
     public static void proxPermut(int[] v) {

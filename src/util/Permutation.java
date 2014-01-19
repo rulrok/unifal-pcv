@@ -17,7 +17,7 @@ public class Permutation
   public Permutation (int n)
   {
     this.n = n;
-    a = new int[n];
+    a = new Integer[n];
     for (int i = 0; i < n; i++)
     {
       a[i] = i;
@@ -28,10 +28,10 @@ public class Permutation
     @param iArray integer array containing the initial order of the permutation.
     Calls to <tt>getNext()</tt> will return permutations that come after this set.
   */
-  public Permutation (int[] iArray)
+  public Permutation (Integer[] iArray)
   {
     this.n = iArray.length;
-    a = new int[n];
+    a = new Integer[n];
     boolean[] t = new boolean[n];
     for (int i = 0; i < n; i++) {
       if (iArray[i] < 0 || iArray[i] >= n) throw new IllegalArgumentException("Invalid permutation element");
@@ -62,7 +62,7 @@ public class Permutation
    @throws IllegalStateException - if there are no more permutations. 
    Calls to getNext() should be preceeded by hasNext().
   */
-  public int[] getNext()
+  public Integer[] getNext()
   {
     if (isFirstCall)
     {
@@ -100,7 +100,7 @@ public class Permutation
     return a;
   }
 
-  private int[] a;
+  private Integer[] a;
   private int n;
   private boolean isFirstCall = true;
 }
