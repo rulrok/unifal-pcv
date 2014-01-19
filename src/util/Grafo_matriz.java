@@ -18,9 +18,10 @@ public final class Grafo_matriz implements Grafo {
     public double calcCusto(Integer[] v) {
         double custo = 0;
         for (int i = 0; i < v.length - 1; i++) {
-            custo += distancia(i, i + 1);
+            final double distancia = distancia(v[i], v[i + 1]);
+            custo += distancia;
         }
-        custo += distancia(v.length - 1, 0);
+        custo += distancia(v[v.length - 1], v[0]);
         return custo;
     }
 

@@ -177,6 +177,11 @@ public class PCV_genetico {
 
             Grafo g = new Grafo_matriz(pontos);
             ArrayList<Integer[]> populacao = gerarPopulacao(g.qtdVertices(), tamanhoPopulacao);
+            double[] custosEncontrados = new double[populacao.size()];
+            int count=0;
+            for (Integer[] i : populacao){
+                custosEncontrados[count++]= g.calcCusto(i);
+            }
 
             ArrayList<Integer[]> novaPopulacao = new ArrayList<Integer[]>(tamanhoPopulacao);
             Integer[] menorRotaInicial = encontrarMenorCaminho(populacao, g);
@@ -186,7 +191,7 @@ public class PCV_genetico {
 
                 Integer[] melhorCaminho = encontrarMenorCaminho((ArrayList<Integer[]>) populacao, g);
                 novaPopulacao.add(0, melhorCaminho);
-                double[] custosEncontrados = new double[populacao.size()];
+                
                 for (int i = 1; i < populacao.size(); i++) {
                     Integer[] pai1 = escolherCaminho(populacao, g);
                     Integer[] pai2 = escolherCaminho(populacao, g);
