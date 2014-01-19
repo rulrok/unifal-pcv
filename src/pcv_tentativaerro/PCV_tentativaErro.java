@@ -4,14 +4,12 @@
  */
 package pcv_tentativaerro;
 
-import java.awt.FileDialog;
 import java.awt.Point;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
-import javax.swing.JFileChooser;
 import util.Grafo;
 import util.Permutation;
 
