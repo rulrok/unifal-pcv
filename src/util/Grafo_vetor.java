@@ -17,10 +17,18 @@ public final class Grafo_vetor implements Grafo {
     @Override
     public double calcCusto(Integer[] v) {
         double custo = 0;
-        for (int i = 0; i < v.length - 1; i++) {
-            custo += distancia(i, i + 1);
-        }
-        custo += distancia(v.length - 1, 0);
+//        if (v[0] == 0) {
+            for (int i = 0; i < v.length - 1; i++) {
+                custo += distancia(v[i], v[i + 1]);
+            }
+            custo += distancia(v[v.length - 1], v[0]);
+//        } else {
+//            custo += distancia(0, v[0]);
+//            for (int i = 0; i < v.length - 1; i++) {
+//                custo += distancia(v[i], v[i + 1]);
+//            }
+//            custo += distancia(v[v.length - 1], v[0]);
+//        }
         return custo;
     }
 
@@ -56,7 +64,12 @@ public final class Grafo_vetor implements Grafo {
             i = j;
             j = aux;
         }
+        try{
         return distancias[(i * col) + j - ((i * i - i) / 2) - i - 1];
+        } catch (Exception e){
+            System.out.println("");
+        }
+        return 0;
     }
 
     @Override

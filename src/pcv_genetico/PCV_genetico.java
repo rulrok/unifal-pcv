@@ -9,11 +9,11 @@ import java.awt.Point;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Scanner;
 import util.Grafo;
 import util.Grafo_matriz;
+import util.Leitor;
 
 /**
  *
@@ -21,9 +21,9 @@ import util.Grafo_matriz;
  */
 public class PCV_genetico {
 
-    static double taxaMutacao = 0.015;
+    static double taxaMutacao = 0.1;
     static int tamanhoPopulacao = 50;
-    static int geracoes = 5000;
+    static int geracoes = 10000;
 
     public static ArrayList<Integer[]> gerarPopulacao(int numeroCidades, int tamanhoPopulacao) {
         ArrayList<Integer[]> pop = new ArrayList<Integer[]>(tamanhoPopulacao);
@@ -48,6 +48,9 @@ public class PCV_genetico {
         return pop;
     }
 
+    /*
+     Cria um novo caminho baseado em dois existentes por combinacao
+     */
     @SuppressWarnings("ManualArrayToCollectionCopy")
     public static Integer[] cruzarCaminhos(Integer[] caminho1, Integer[] caminho2) {
         Integer[] novoCaminho = new Integer[caminho1.length];
@@ -71,7 +74,7 @@ public class PCV_genetico {
         }
         int ultimaPosicao = -1;
         for (int i = 0; i < caminho2.length; i++) {
-            if (!comtemElemento(novoCaminho, caminho2[i])) {
+            if (!contemElemento(novoCaminho, caminho2[i])) {
                 for (int j = ultimaPosicao + 1;; j++) {
                     if (novoCaminho[j] == null) {
                         novoCaminho[j] = caminho2[i];
@@ -82,15 +85,10 @@ public class PCV_genetico {
             }
         }
 
-//        System.out.println("------------------------------------------------");
-//        System.out.println("I: " + posInicial + " F: " + posFinal);
-//        System.out.println(Arrays.toString(caminho1));
-//        System.out.println(Arrays.toString(caminho2));
-//        System.out.println(Arrays.toString(novoCaminho));
         return novoCaminho;
     }
 
-    public static boolean comtemElemento(Integer[] caminho, int elemento) {
+    public static boolean contemElemento(Integer[] caminho, int elemento) {
         for (int i = 0; i < caminho.length; i++) {
             if (caminho[i] != null && caminho[i] == elemento) {
                 return true;
@@ -137,6 +135,10 @@ public class PCV_genetico {
         return pop.get(iMenorDistancia).clone();
     }
 
+    /*
+     Seleciona um caminho dentre os n/2 caminhos escolhidos aleatóriamente.
+     Essa escolha pode repetir elementos eventualmente.
+     */
     public static Integer[] escolherCaminho(ArrayList<Integer[]> pop, Grafo g) {
 
         double menorCaminhoLocal = Double.MAX_VALUE;
@@ -161,22 +163,11 @@ public class PCV_genetico {
 //
 //        File dadosGrafo = fc.getSelectedFile();
         File dadosGrafo = new File("/home/rulrok/grafo.txt");
-        ArrayList<Point> pontos = new ArrayList<Point>();
+        ArrayList<Point> pontos = new Leitor(dadosGrafo).obterPontos();
+//        for (int i = 0; i < 500; i++) {
+//            pontos.add(new Point((int) abs(random() * 100), (int) abs(random() * 100)));
+//        }
         if (dadosGrafo != null) {
-            Scanner leitor = new Scanner(dadosGrafo);
-            Point p = new Point();
-            while (leitor.hasNextLine()) {
-                String linha = leitor.nextLine();
-                if (linha.startsWith("#")) {
-                    continue;
-                }
-                String[] valores = linha.split(" ");
-
-                p.x = Integer.parseInt(valores[0]);
-                p.y = Integer.parseInt(valores[1]);
-                pontos.add(p);
-                p = new Point();
-            }
 
             Grafo g = new Grafo_matriz(pontos);
             ArrayList<Integer[]> populacao = gerarPopulacao(g.qtdVertices(), tamanhoPopulacao);
@@ -206,7 +197,6 @@ public class PCV_genetico {
             imprimeCaminho(menorRota, g, "Menor caminho final");
 
         } //if
-
     }//metodo main
 
     public static void imprimeCaminho(Integer[] caminho, Grafo g, String texto) {

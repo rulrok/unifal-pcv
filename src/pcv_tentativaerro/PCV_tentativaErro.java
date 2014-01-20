@@ -8,9 +8,9 @@ import java.awt.Point;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Scanner;
-import util.Grafo_vetor;
+import util.Grafo;
+import util.Grafo_matriz;
+import util.Leitor;
 import util.Permutation;
 
 /**
@@ -21,6 +21,7 @@ public class PCV_tentativaErro {
 
     /**
      * @param args the command line arguments
+     * @throws java.io.FileNotFoundException
      */
     public static void main(String[] args) throws FileNotFoundException {
 //        JFileChooser fc = new JFileChooser();
@@ -31,24 +32,10 @@ public class PCV_tentativaErro {
 //
 //        File dadosGrafo = fc.getSelectedFile();
         File dadosGrafo = new File("/home/rulrok/grafo.txt");
-        ArrayList<Point> pontos = new ArrayList<Point>();
+        ArrayList<Point> pontos = new Leitor(dadosGrafo).obterPontos();
         if (dadosGrafo != null) {
-            Scanner leitor = new Scanner(dadosGrafo);
-            Point p = new Point();
-            while (leitor.hasNextLine()) {
-                String linha = leitor.nextLine();
-                if (linha.startsWith("#")) {
-                    continue;
-                }
-                String[] valores = linha.split(" ");
 
-                p.x = Integer.parseInt(valores[0]);
-                p.y = Integer.parseInt(valores[1]);
-                pontos.add(p);
-                p = new Point();
-            }
-
-            Grafo_vetor g = new Grafo_vetor(pontos);
+            Grafo g = new Grafo_matriz(pontos);
 
             Integer[] rota = new Integer[g.qtdVertices()];
 
@@ -56,16 +43,24 @@ public class PCV_tentativaErro {
                 rota[i] = i;
 
             }
+//            Permutation_steinhaus_johnson_trotter p = new Permutation_steinhaus_johnson_trotter(converterCaminho(rota));
             Permutation perm = new Permutation(rota);
             Integer[] menorRota = new Integer[0];
             double menorCusto = Integer.MAX_VALUE;
             double custoEncontrado = Integer.MAX_VALUE;
-            while (rota[0] == 0) {
+//            p.getPermutation();
+//            TreeSet<String> permutacoes = p.getPermutacoes();
+            while (true) {
                 rota = perm.getNext();
+                if (rota[0] != 0) {
+                    break;
+                }
+//                rota = converterString(permutacoes.pollFirst());
+//                p.getPermutation();
                 custoEncontrado = g.calcCusto(rota);
                 if (custoEncontrado < menorCusto) {
                     menorCusto = custoEncontrado;
-                    menorRota = rota;
+                    menorRota = rota.clone();
                 }
 
 //                System.out.println(Arrays.toString(rota));
@@ -80,6 +75,25 @@ public class PCV_tentativaErro {
         } else {
             System.exit(-1);
         }
+    }
+
+    public static String converterCaminho(Integer[] caminho) {
+        StringBuilder retorno = new StringBuilder(caminho.length);
+//        int i = 0;
+        for (Integer i : caminho) {
+            retorno.append(i);
+        }
+        return retorno.toString();
+    }
+
+    public static Integer[] converterString(String permutacao) {
+        Integer[] retorno = new Integer[permutacao.length()];
+        String[] split = permutacao.split("");
+
+        for (int i = 1; i < split.length; i++) {
+            retorno[i - 1] = Integer.parseInt(split[i]);
+        }
+        return retorno;
     }
 
     public static void proxPermut(int[] v) {
